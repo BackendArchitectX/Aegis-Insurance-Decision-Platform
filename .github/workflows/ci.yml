@@ -3,6 +3,7 @@ name: CI
 on:
   push:
     branches: [ main ]
+
   pull_request:
     branches: [ main ]
 
@@ -10,9 +11,11 @@ jobs:
   backend:
     name: Backend Build and Test
     runs-on: ubuntu-latest
+
     defaults:
       run:
         working-directory: aegis-decisioning-api
+
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -24,15 +27,17 @@ jobs:
           java-version: '17'
           cache: maven
 
-      - name: Build and test
+      - name: Build and test backend
         run: mvn clean verify
 
   frontend:
     name: Frontend Build
     runs-on: ubuntu-latest
+
     defaults:
       run:
         working-directory: aegis-decisioning-portal
+
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -42,9 +47,10 @@ jobs:
         with:
           node-version: '20'
           cache: npm
+          cache-dependency-path: aegis-decisioning-portal/package-lock.json
 
       - name: Install dependencies
         run: npm install
 
-      - name: Build
+      - name: Build frontend
         run: npm run build
