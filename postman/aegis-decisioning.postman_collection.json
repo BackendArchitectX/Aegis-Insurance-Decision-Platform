@@ -1,0 +1,100 @@
+{
+  "info": {
+    "name": "Aegis Insurance Decisioning Platform",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:8080"
+    }
+  ],
+  "item": [
+    {
+      "name": "Health",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/actuator/health"
+      }
+    },
+    {
+      "name": "Get Plans",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/plans"
+      }
+    },
+    {
+      "name": "Get Policies",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/policies"
+      }
+    },
+    {
+      "name": "Get Claims",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/claims"
+      }
+    },
+    {
+      "name": "Calculate Premium",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"policyType\": \"HEALTH\",\n  \"age\": 34,\n  \"coverAmount\": 1000000,\n  \"tenure\": 10,\n  \"smoker\": false,\n  \"cityTier\": \"TIER_1\"\n}"
+        },
+        "url": "{{baseUrl}}/api/premium/calculate"
+      }
+    },
+    {
+      "name": "Evaluate Claim Risk",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"policyNumber\": \"AIDP-HEALTH-2024-00002\",\n  \"claimAmount\": 650000,\n  \"policyType\": \"HEALTH\",\n  \"documentCount\": 2,\n  \"hospitalizationDays\": 9,\n  \"previousClaims\": 1\n}"
+        },
+        "url": "{{baseUrl}}/api/risk/evaluate-claim"
+      }
+    },
+    {
+      "name": "Create Claim",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"policyNumber\": \"AIDP-HEALTH-2024-00002\",\n  \"customerId\": \"CUST001\",\n  \"customerName\": \"Rajesh Kumar Sharma\",\n  \"type\": \"HEALTH\",\n  \"claimAmount\": 150000,\n  \"reason\": \"Hospitalization expense reimbursement\",\n  \"description\": \"Hospital admission and procedure expenses\",\n  \"documentCount\": 4\n}"
+        },
+        "url": "{{baseUrl}}/api/claims"
+      }
+    },
+    {
+      "name": "Get Audit Events",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/decision-audit/events"
+      }
+    }
+  ]
+}
