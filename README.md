@@ -7,93 +7,144 @@
 ![Docker](https://img.shields.io/badge/Docker-Ready-blue)
 ![License](https://img.shields.io/badge/License-MIT-lightgrey)
 
-Aegis Insurance Decisioning Platform is a full-stack insurance decisioning and operations platform designed for policy servicing, premium calculation, claim intake, claim risk triage, renewal workflows, and decision auditability.
+Aegis Insurance Decisioning Platform is a full-stack insurance decisioning system built for policy servicing, premium calculation, claim intake, risk evaluation, renewal workflows, and decision auditability.
 
-The project follows a professional full-stack architecture with a Java Spring Boot backend and Angular frontend. It is structured with clean REST APIs, modular business services, local Docker support, CI-ready configuration, Postman collection, and detailed engineering documentation.
+The platform is designed with a clean separation between frontend and backend modules. The backend exposes REST APIs using Java and Spring Boot, while the frontend provides a role-based Angular interface for customers, agents, and admin users.
 
 ---
 
-## Key Features
+## Project Overview
 
-- Policy and insurance plan discovery
-- Customer policy portfolio management
-- Claim submission and decision workflow
-- Rule-based claim risk evaluation
-- Premium quote calculation
-- Renewal reminder workflow
-- Decision audit trail with trace IDs
-- Admin decision workbench
-- Role-based user experience for customer, agent, and admin users
-- Health check and observability support using Spring Boot Actuator
-- Docker-based local full-stack execution
+This project simulates a real-world insurance operations platform where customers can view policies, submit claims, calculate premiums, track renewals, and where admin users can review claims using a rule-based risk decisioning engine.
+
+The system focuses on backend design, business rule execution, clean API contracts, maintainable code structure, and production-ready engineering practices.
+
+---
+
+## Core Modules
+
+- Policy Management
+- Insurance Plan Discovery
+- Claim Intake Workflow
+- Claim Risk Triage Engine
+- Premium Rating Engine
+- Renewal Reminder Workflow
+- Decision Audit Trail
+- Admin Decision Workbench
+- Customer, Agent, and Admin Role-Based UI
 
 ---
 
 ## Tech Stack
 
-### Frontend
-
-| Technology | Purpose |
-|---|---|
-| Angular 18 | Frontend application framework |
-| TypeScript | Type-safe frontend development |
-| HTML5 | Page structure |
-| CSS3 | Styling and responsive UI |
-| Angular Standalone Components | Component-based UI development |
-| Angular Routing | Client-side navigation |
-| Angular Services | API communication and business logic separation |
-
 ### Backend
 
-| Technology | Purpose |
+| Technology | Usage |
 |---|---|
-| Java 17 | Backend programming language |
-| Spring Boot 3.2 | Backend application framework |
-| Spring Web | REST API development |
-| Bean Validation | Request validation at API boundary |
-| Spring Boot Actuator | Health check and basic observability |
-| Maven | Dependency management and build automation |
-| JUnit 5 | Unit and integration testing |
-| Spring Boot Test | Backend test support |
+| Java 17 | Backend application development |
+| Spring Boot 3.2 | REST API and application framework |
+| Spring Web | REST controller development |
+| Bean Validation | Request validation |
+| Spring Boot Actuator | Health check and monitoring endpoints |
+| Maven | Build and dependency management |
+| JUnit 5 | Unit testing |
+| Spring Boot Test | Integration testing support |
 
-### DevOps and Tooling
+### Frontend
 
-| Technology | Purpose |
+| Technology | Usage |
 |---|---|
-| Docker | Containerization |
-| Docker Compose | Local full-stack runtime |
-| GitHub Actions | CI workflow |
+| Angular 18 | Frontend framework |
+| TypeScript | Type-safe frontend development |
+| HTML5 | UI structure |
+| CSS3 | Styling and responsive layout |
+| Angular Routing | Page navigation |
+| Angular Services | API communication |
+| Standalone Components | Modular frontend design |
+
+### DevOps and Tools
+
+| Technology | Usage |
+|---|---|
+| Docker | Containerizing frontend and backend |
+| Docker Compose | Running the complete application locally |
+| GitHub Actions | CI pipeline |
 | Git | Version control |
-| Postman | API testing and documentation |
-| Markdown | Technical documentation |
+| Postman | API testing |
+| Markdown | Project documentation |
 
 ---
 
-## Platform Capabilities
+## Key Features
 
 ### Policy Management
 
-The platform provides policy and plan discovery for multiple insurance products such as life, health, term, and vehicle insurance. Customers can view available plans and policy details through the frontend.
+- View available insurance plans
+- Fetch customer policy portfolio
+- Support for health, life, term, and vehicle insurance products
+- Track policy status and renewal details
 
 ### Claim Processing
 
-Customers can submit claims, and admin users can review claim records. The backend supports claim intake, claim status tracking, and reviewer decision updates.
+- Submit new insurance claims
+- Fetch claim records
+- Update claim decisions
+- Support admin claim review workflow
 
 ### Risk Decisioning
 
-The claim risk triage module evaluates submitted claims using deterministic business rules. It generates risk bands, risk scores, and reason codes to support faster reviewer decisions.
+- Evaluate claim risk using business rules
+- Generate risk score
+- Assign risk band such as LOW, MEDIUM, or HIGH
+- Return reason codes for every risk decision
+- Support manual review for high-risk claims
 
-### Premium Rating
+### Premium Calculation
 
-The premium calculation module generates policy quotes based on policy type, customer age, city tier, tenure, and smoker profile.
+- Calculate insurance premium based on policy type
+- Consider age, city tier, tenure, and smoker profile
+- Return final premium with risk loading and discount details
 
 ### Renewal Workflow
 
-The renewal reminder workflow identifies policies nearing expiry and recommends renewal actions for customers, agents, and administrators.
+- Identify policies nearing renewal
+- Generate renewal reminders
+- Recommend renewal actions for customers and agents
 
-### Decision Audit Trail
+### Decision Audit
 
-Every important operational decision can be traced using audit events containing trace IDs, action types, timestamps, and reason codes.
+- Maintain decision traceability
+- Capture trace ID, action, timestamp, and reason codes
+- Help admin users review operational decisions
+
+---
+
+## Architecture
+
+The project follows a layered full-stack architecture.
+
+```text
+Angular Frontend
+      |
+      | REST API Calls
+      |
+Spring Boot Backend
+      |
+      | Business Services
+      |
+In-Memory Data Store
+```
+
+Backend layer separation:
+
+```text
+Controller Layer   -> Handles REST API requests
+Service Layer      -> Contains business logic
+DTO Layer          -> Handles request and response objects
+Model Layer        -> Represents domain entities
+Exception Layer    -> Handles application errors
+Config Layer       -> Contains application configuration
+```
 
 ---
 
@@ -101,125 +152,58 @@ Every important operational decision can be traced using audit events containing
 
 ```text
 aegis-insurance-decisioning-platform/
-├── aegis-decisioning-api/         # Java Spring Boot REST API
-├── aegis-decisioning-portal/      # Angular frontend application
-├── docs/                          # Architecture, API, setup, and runbook docs
-├── postman/                       # Postman API collection
-├── scripts/                       # Local helper scripts
-├── .github/workflows/             # GitHub Actions CI workflow
-├── docker-compose.yml             # Local full-stack Docker runtime
+├── aegis-decisioning-api/
+│   ├── src/main/java/
+│   ├── src/main/resources/
+│   ├── src/test/java/
+│   └── pom.xml
+│
+├── aegis-decisioning-portal/
+│   ├── src/app/
+│   ├── src/assets/
+│   ├── package.json
+│   └── angular.json
+│
+├── docs/
+│   ├── LOCAL_SETUP.md
+│   ├── ARCHITECTURE.md
+│   ├── API_REFERENCE.md
+│   ├── DECISIONING_RULES.md
+│   ├── OPERATIONS_RUNBOOK.md
+│   └── ROADMAP.md
+│
+├── postman/
+│   └── aegis-decisioning.postman_collection.json
+│
+├── scripts/
+├── .github/workflows/
+├── docker-compose.yml
 ├── LICENSE
 └── README.md
-Architecture Overview
+```
 
-The platform follows a clean layered architecture.
+---
 
-Frontend - Angular
-        |
-        | REST API calls
-        |
-Backend - Spring Boot
-        |
-        | Business services
-        |
-In-memory data store
+## API Overview
 
-Backend package structure:
+| Method | Endpoint | Description |
+|---|---|---|
+| GET | `/api/plans` | Fetch available insurance plans |
+| GET | `/api/policies` | Fetch all policies |
+| GET | `/api/customers/{customerId}/policies` | Fetch policies by customer |
+| GET | `/api/claims` | Fetch all claims |
+| POST | `/api/claims` | Submit a new claim |
+| PUT | `/api/claims/{claimNumber}/decision` | Update claim decision |
+| POST | `/api/premium/calculate` | Calculate premium quote |
+| POST | `/api/risk/evaluate-claim` | Evaluate claim risk |
+| GET | `/api/renewals/customers/{customerId}` | Fetch renewal reminders |
+| GET | `/api/decision-audit/events` | Fetch decision audit events |
 
-controller  -> REST API endpoints
-service     -> Business logic
-model       -> Domain objects
-dto         -> Request and response payloads
-exception   -> Global exception handling
-config      -> Application configuration
+---
 
-This separation keeps the codebase maintainable, testable, and ready for future database integration.
+## Sample Claim Risk Request
 
-Quick Start
-Prerequisites
-
-Install the following tools:
-
-Java 17
-Maven
-Node.js
-npm
-Docker
-Docker Compose
-Run Backend Locally
-cd aegis-decisioning-api
-mvn spring-boot:run
-
-Backend will start at:
-
-http://localhost:8080
-
-Health check:
-
-curl http://localhost:8080/actuator/health
-Run Frontend Locally
-cd aegis-decisioning-portal
-npm install
-npm start
-
-Frontend will start at:
-
-http://localhost:4200
-Run Full Application Using Docker Compose
-docker compose up --build
-
-Available services:
-
-Service	URL
-Frontend	http://localhost:4200
-Backend
-http://localhost:8080
-Actuator Health
-http://localhost:8080/actuator/health
-Demo Users
-Role	Email	Password
-Customer	rajesh@email.com
-password123
-Agent	agent@email.com
-agent123
-Admin	admin@email.com
-admin123
-API Overview
-Method	Endpoint	Description
-GET	/api/plans	Fetch available insurance plans
-GET	/api/policies	Fetch all policies
-GET	/api/customers/{customerId}/policies	Fetch policies for a customer
-GET	/api/claims	Fetch submitted claims
-POST	/api/claims	Submit a new claim
-PUT	/api/claims/{claimNumber}/decision	Update claim decision
-POST	/api/premium/calculate	Calculate premium quote
-POST	/api/risk/evaluate-claim	Evaluate claim risk
-GET	/api/renewals/customers/{customerId}	Fetch renewal reminders
-GET	/api/decision-audit/events	Fetch decision audit events
-
-Detailed API examples are available in:
-
-docs/API_REFERENCE.md
-postman/aegis-decisioning.postman_collection.json
-Sample Premium Calculation Request
-{
-  "policyType": "HEALTH",
-  "age": 32,
-  "cityTier": "TIER_1",
-  "tenureYears": 2,
-  "smoker": false
-}
-
-Sample response:
-
-{
-  "policyType": "HEALTH",
-  "basePremium": 12000,
-  "finalPremium": 14520,
-  "discountApplied": 8,
-  "riskLoading": 18
-}
-Sample Claim Risk Evaluation Request
+```json
 {
   "claimNumber": "CLM-10021",
   "policyNumber": "POL-90011",
@@ -228,9 +212,11 @@ Sample Claim Risk Evaluation Request
   "customerTenureMonths": 8,
   "previousClaimsCount": 2
 }
+```
 
-Sample response:
+## Sample Claim Risk Response
 
+```json
 {
   "claimNumber": "CLM-10021",
   "riskScore": 72,
@@ -242,57 +228,184 @@ Sample response:
     "MULTIPLE_PRIOR_CLAIMS"
   ]
 }
-Design Highlights
-Full-stack Angular and Spring Boot architecture
-RESTful API design
-Controller, service, DTO, model, and exception layer separation
-Request validation using Bean Validation
-Deterministic business rule processing
-In-memory data store for simple local setup
-Modular design for policy, claim, premium, renewal, risk, and audit workflows
-Traceable decision audit events
-Environment-driven CORS configuration
-Actuator-based health checks
-Dockerized frontend and backend runtime
-CI-ready GitHub Actions workflow
-Current Implementation Note
+```
 
-This project currently uses an in-memory data store to keep the setup lightweight and easy to review.
+---
 
-The backend is intentionally designed so the persistence layer can be migrated to PostgreSQL or MySQL using Spring Data JPA without changing the public API contract.
+## Sample Premium Calculation Request
 
-Future Enhancements
-PostgreSQL or MySQL persistence
-Spring Security with JWT authentication
-Role-based authorization
-Kafka-based asynchronous claim event processing
-Redis caching for premium and risk evaluation responses
-OpenAPI Swagger UI integration
-Centralized logging with ELK stack
-Cloud deployment on AWS ECS or EKS
-Kubernetes deployment manifests
-Advanced fraud and claim anomaly detection rules
-Documentation
-Document	Purpose
-docs/LOCAL_SETUP.md	Local setup instructions
-docs/ARCHITECTURE.md	System architecture and design notes
-docs/API_REFERENCE.md	API details and request examples
-docs/DECISIONING_RULES.md	Claim risk and decisioning rules
-docs/OPERATIONS_RUNBOOK.md	Operational support notes
-docs/ROADMAP.md	Future enhancement roadmap
-Project Use Case
+```json
+{
+  "policyType": "HEALTH",
+  "age": 32,
+  "cityTier": "TIER_1",
+  "tenureYears": 2,
+  "smoker": false
+}
+```
 
-This project is suitable for demonstrating:
+## Sample Premium Calculation Response
 
-Java backend engineering skills
-Spring Boot REST API development
-Angular frontend development
-Full-stack project structuring
-Insurance domain understanding
-Rule-based decisioning workflows
-Clean architecture and modular design
-Docker-based local deployment
-SDE-2/SDE-3 level backend project explanation
-License
+```json
+{
+  "policyType": "HEALTH",
+  "basePremium": 12000,
+  "finalPremium": 14520,
+  "discountApplied": 8,
+  "riskLoading": 18
+}
+```
 
-This project is licensed under the MIT License. See LICENSE for details.
+---
+
+## Demo Users
+
+| Role | Email | Password |
+|---|---|---|
+| Customer | rajesh@email.com | password123 |
+| Agent | agent@email.com | agent123 |
+| Admin | admin@email.com | admin123 |
+
+---
+
+## Local Setup
+
+### Prerequisites
+
+Install the following tools:
+
+- Java 17
+- Maven
+- Node.js
+- npm
+- Docker
+- Docker Compose
+
+---
+
+## Run Backend
+
+```bash
+cd aegis-decisioning-api
+mvn spring-boot:run
+```
+
+Backend URL:
+
+```text
+http://localhost:8080
+```
+
+Health check:
+
+```bash
+curl http://localhost:8080/actuator/health
+```
+
+---
+
+## Run Frontend
+
+```bash
+cd aegis-decisioning-portal
+npm install
+npm start
+```
+
+Frontend URL:
+
+```text
+http://localhost:4200
+```
+
+---
+
+## Run Using Docker Compose
+
+```bash
+docker compose up --build
+```
+
+Application URLs:
+
+| Service | URL |
+|---|---|
+| Frontend | http://localhost:4200 |
+| Backend | http://localhost:8080 |
+| Health Check | http://localhost:8080/actuator/health |
+
+---
+
+## Design Highlights
+
+- Clean REST API design
+- Layered backend architecture
+- Modular frontend architecture
+- Rule-based decisioning engine
+- Traceable audit events
+- Request validation at API boundary
+- In-memory data store for simple local execution
+- Dockerized frontend and backend
+- CI-ready repository structure
+- Postman collection for API testing
+- Documentation for setup, architecture, APIs, rules, operations, and roadmap
+
+---
+
+## Current Implementation
+
+The current version uses an in-memory data store to keep the project simple to run and review.
+
+The backend is structured in a way that can be extended to a real database such as PostgreSQL or MySQL using Spring Data JPA without changing the public API contract.
+
+---
+
+## Future Enhancements
+
+- PostgreSQL or MySQL persistence
+- Spring Security with JWT authentication
+- Role-based authorization
+- Redis caching for premium and risk evaluation
+- Kafka-based asynchronous claim event processing
+- OpenAPI and Swagger UI integration
+- Kubernetes deployment manifests
+- Centralized logging
+- Advanced fraud and anomaly detection rules
+- Cloud deployment using AWS ECS or EKS
+
+---
+
+## Documentation
+
+| Document | Description |
+|---|---|
+| `docs/LOCAL_SETUP.md` | Local setup instructions |
+| `docs/ARCHITECTURE.md` | System architecture details |
+| `docs/API_REFERENCE.md` | API details and examples |
+| `docs/DECISIONING_RULES.md` | Claim risk and premium rule details |
+| `docs/OPERATIONS_RUNBOOK.md` | Operational support guide |
+| `docs/ROADMAP.md` | Future enhancement plan |
+
+---
+
+## Project Value
+
+This project demonstrates practical experience in:
+
+- Java backend development
+- Spring Boot REST API design
+- Angular frontend development
+- Full-stack project structure
+- Insurance domain workflows
+- Rule-based risk decisioning
+- Premium calculation logic
+- Claim processing workflows
+- Clean architecture
+- Docker-based local deployment
+- CI-ready engineering practices
+
+---
+
+## License
+
+This project is licensed under the MIT License.
